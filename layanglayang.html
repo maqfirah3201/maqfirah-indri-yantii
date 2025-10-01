@@ -1,0 +1,82 @@
+<html>
+<head>
+<title>Menghitung Luas dan Keliling Layang-Layang</title>
+<script type="text/javascript">
+    function hitungLayangLayang() {
+        // Ambil nilai input
+        let d1 = parseFloat(document.getElementById("d1").value);
+        let d2 = parseFloat(document.getElementById("d2").value);
+        let a = parseFloat(document.getElementById("a").value);
+        let b = parseFloat(document.getElementById("b").value);
+
+        // Validasi input
+        if (isNaN(d1) || isNaN(d2) || isNaN(a) || isNaN(b) || d1 <= 0 || d2 <= 0 || a <= 0 || b <= 0) {
+            alert("Masukkan semua nilai dengan benar!");
+            return;
+        }
+
+        // Hitung luas dan keliling
+        let luas = (d1 * d2) / 2;
+        let keliling = 2 * (a + b);
+
+        // Tampilkan hasil
+        document.getElementById("luas").value = luas;
+        document.getElementById("keliling").value = keliling;
+    }
+</script>
+</head>
+<body>
+<form>
+    <h3>Menghitung Luas dan Keliling Layang-Layang</h3>
+    <table>
+        <tr>
+            <td>Diagonal 1</td>
+            <td>:</td>
+            <td><input type="text" id="d1" name="d1"></td>
+        </tr>
+        <tr>
+            <td>Diagonal 2</td>
+            <td>:</td>
+            <td><input type="text" id="d2" name="d2"></td>
+        </tr>
+        <tr>
+            <td>Sisi A</td>
+            <td>:</td>
+            <td><input type="text" id="a" name="a"></td>
+        </tr>
+        <tr>
+            <td>Sisi B</td>
+            <td>:</td>
+            <td><input type="text" id="b" name="b"></td>
+        </tr>
+        <tr>
+            <td>Luas</td>
+            <td>:</td>
+            <td><input type="text" id="luas" name="luas" disabled="true" size="8"></td>
+        </tr>
+        <tr>
+            <td>Keliling</td>
+            <td>:</td>
+            <td><input type="text" id="keliling" name="keliling" disabled="true" size="8"></td>
+        </tr>
+        <tr>
+            <td></td>
+            <td></td>
+            <td><input type="button" value="Hitung" onclick="hitungLayangLayang()"></td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>
+<canvas id="myCanvas" width="400" height="300"></canvas>
+
+<script>
+var canvas = document.getElementById("myCanvas");
+var ctx = canvas.getContext("2d");
+
+var img = new Image();
+img.src = "layang.jpeg"; 
+img.onload = function() {
+    ctx.drawImage(img, 50, 50, 200, 150);
+};
+</script>

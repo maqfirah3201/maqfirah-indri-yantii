@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Jajar Genjang</title>
+  <script type="text/javascript">
+    function hitungJajarGenjang() {
+      // Ambil nilai input dan ubah ke angka
+      let alas = parseFloat(document.getElementById("alas").value);
+      let tinggi = parseFloat(document.getElementById("tinggi").value);
+      let sisiMiring = parseFloat(document.getElementById("sisi_miring").value);
+
+      // Validasi input
+      if (isNaN(alas) || isNaN(tinggi) || isNaN(sisiMiring)) {
+        alert("Harap isi semua nilai dengan angka!");
+        return;
+      }
+
+      // Rumus jajar genjang
+      let luas = alas * tinggi;
+      let keliling = 2 * (alas + sisiMiring);
+
+      // Tampilkan hasil
+      document.getElementById("luas").value = luas;
+      document.getElementById("keliling").value = keliling;
+    }
+  </script>
+</head>
+<body>
+  <form>
+    <h4>Menghitung Luas dan Keliling Jajar Genjang</h4>
+    <table>
+      <tr>
+        <td>Alas</td>
+        <td>:</td>
+        <td><input type="text" id="alas" name="alas"></td>
+      </tr>
+      <tr>
+        <td>Tinggi</td>
+        <td>:</td>
+        <td><input type="text" id="tinggi" name="tinggi"></td>
+      </tr>
+      <tr>
+        <td>Sisi Miring</td>
+        <td>:</td>
+        <td><input type="text" id="sisi_miring" name="sisi_miring"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td><input type="button" value="Hitung Luas & Keliling" onclick="hitungJajarGenjang()"></td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
+<canvas id="myCanvas" width="400" height="300"></canvas>
+
+<script>
+var canvas = document.getElementById("myCanvas");
+var ctx = canvas.getContext("2d");
+
+var img = new Image();
+img.src = "jajargenjang.jpeg"; 
+img.onload = function() {
+    ctx.drawImage(img, 50, 50, 200, 150);
+};
+</script>

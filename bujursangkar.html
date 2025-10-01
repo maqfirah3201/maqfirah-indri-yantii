@@ -1,0 +1,64 @@
+<html>
+<head>
+  <title>Menghitung Luas dan Keliling Bujur Sangkar</title>
+  <script type="text/javascript">
+    function hitungluaskeliling() {
+      // Ambil nilai sisi
+      let sisi = parseFloat(document.getElementById("sisi").value);
+
+      // Validasi input
+      if (isNaN(sisi)) {
+        alert("Harap isi nilai sisi dengan angka!");
+        return;
+      }
+
+      // Rumus bujur sangkar
+      let luas = sisi * sisi;
+      let keliling = 4 * sisi;
+
+      // Tampilkan hasil
+      document.getElementById("luas").value = luas;
+      document.getElementById("keliling").value = keliling;
+    }
+  </script>
+</head>
+<body>
+  <form>
+    <h4>Menghitung Luas dan Keliling Bujur Sangkar</h4>
+    <table>
+      <tr>
+        <td>Sisi</td>
+        <td>:</td>
+        <td><input type="text" id="sisi" name="sisi"></td>
+      </tr>
+      <tr>
+        <td>Luas</td>
+        <td>:</td>
+        <td><input type="text" id="luas" name="luas" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td>Keliling</td>
+        <td>:</td>
+        <td><input type="text" id="keliling" name="keliling" disabled size="10"></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td></td>
+        <td><input type="button" value="Hitung Luas & Keliling" onclick="hitungluaskeliling()"></td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>
+<canvas id="myCanvas" width="400" height="300"></canvas>
+
+<script>
+var canvas = document.getElementById("myCanvas");
+var ctx = canvas.getContext("2d");
+
+var img = new Image();
+img.src = "bujur sangkar.png"; 
+img.onload = function() {
+    ctx.drawImage(img, 50, 50, 200, 150);
+};
+</script>

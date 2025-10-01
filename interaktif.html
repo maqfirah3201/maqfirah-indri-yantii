@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>🌑 TUGAS JAVASCRIPT INTERAKTIF 🌑</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 20px;
+      background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
+      color: #f2f2f2;
+    }
+    h1 {
+      text-align: center;
+      color: #ffffff;
+      text-shadow: 0 0 6px rgba(255,255,255,0.2);
+      margin-bottom: 30px;
+    }
+    h2 {
+      background: #2e2e2e;
+      color: #e6e6e6;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    }
+    .box {
+      border: 1px solid #444;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+    .box:hover {
+      transform: translateY(-3px);
+    }
+    input, button {
+      margin: 5px 0;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #2a2a2a;
+      color: #f2f2f2;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+    input:focus {
+      border-color: #888;
+      outline: none;
+      box-shadow: 0 0 8px rgba(255,255,255,0.3);
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: #444;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #666;
+      transform: scale(1.05);
+    }
+    ul li {
+      margin: 5px 0;
+      padding: 6px 10px;
+      background: #2f2f2f;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #eaeaea;
+    }
+    ul li button {
+      background: #555;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #fff;
+    }
+    ul li button:hover {
+      background: #777;
+    }
+    /* Tic Tac Toe */
+    table {
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+    td {
+      width: 80px;
+      height: 80px;
+      text-align: center;
+      font-size: 24px;
+      cursor: pointer;
+      border: 2px solid #888;
+      transition: background 0.3s;
+    }
+    td:hover {
+      background: #2a2a2a;
+    }
+    #infoGame {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #fff;
+    }
+    .reset-btn {
+      margin-top: 10px;
+      background: #222;
+      color: #f2f2f2;
+    }
+    .reset-btn:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌑 TUGAS JAVASCRIPT INTERAKTIF 🌑</h1>
+
+  <h2>1. GAME SEDERHANA</h2>
+  <h2>1. Game Sederhana</h2>
+  <div class="box">
+    <h3> TEBAK ANGKA</h3>
+    <p>Komputer pilih angka 1-10, coba tebak!</p>
+    <input type="number" id="tebak" min="1" max="10">
+    <button onclick="tebakAngka()">Tebak</button>
+    <p id="hasilTebak"></p>
+
+    <hr>
+
+    <h3>SUIT JARI</h3>
+    <button onclick="bgr('batu')">🪨 Batu</button>
+    <button onclick="bgr('gunting')">✂️ Gunting</button>
+    <button onclick="bgr('kertas')">📄 Kertas</button>
+    <p id="hasilBgr"></p>
+
+    <hr>
+
+    <h3>QUIZ SEDERHANA</h3>
+    <p>Siapa penemu lampu pijar?</p>
+    <button onclick="quiz('a')">Albert Einstein</button>
+    <button onclick="quiz('b')">Thomas Alva Edison</button>
+    <button onclick="quiz('c')">Isaac Newton</button>
+    <p id="hasilQuiz"></p>
+  </div>
+
+  
+  <h2>2. APLIKASI MINI</h2>
+  <div class="box">
+    <h3>🧮 KALKULATOR</h3>
+    <input type="number" id="angka1">
+    <input type="number" id="angka2"><br>
+    <button onclick="kalkulator('+')">+</button>
+    <button onclick="kalkulator('-')">-</button>
+    <button onclick="kalkulator('*')">×</button>
+    <button onclick="kalkulator('/')">÷</button>
+    <p id="hasilKalkulator"></p>
+
+    <hr>
+
+    <h3> JAM DIGITAL</h3>
+    <p id="jamDigital" style="font-size:24px; font-weight:bold; color:#fff;"></p>
+
+    <hr>
+
+    <h3> TO-DO LIST</h3>
+    <input type="text" id="tugasInput" placeholder="Tambahkan tugas...">
+    <button onclick="tambahTugas()">Tambah</button>
+    <ul id="listTugas"></ul>
+  </div>
+
+  <h2>3. WEBSITE MINI</h2>
+  <h2>3. Website Mini</h2>
+  <div class="box">
+    <h3>Form Biodata</h3>
+    <form>
+      Nama: <input type="text" id="nama"><br><br>
+      Kelas: <input type="text" id="kelas"><br><br>
+      Jurusan: <input type="text" id="jurusan"><br><br>
+      <button type="button" onclick="tampilBiodata()">Simpan</button>
+    </form>
+    <p id="hasilBiodata"></p>
+
+    <hr>
+
+    <h3> HALAMAN INTERAKTIF</h3>
+    <button onclick="alert('Halo, ini alert interaktif!')">Tampilkan Alert</button>
+    <button onclick="ubahWarna()">Ubah Warna Latar</button>
+
+    <hr>
+
+    <h3>GAME MINI: TIC TAC TOE</h3>
+    <table>
+      <tr>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+      </tr>
+      <tr>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+      </tr>
+      <tr>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+        <td onclick="main(this)"></td>
+      </tr>
+    </table>
+    <p id="infoGame">Giliran: X</p>
+    <button class="reset-btn" onclick="resetGame()">Reset Game</button>
+  </div>
+
+  <script>
+    // --- Tebak Angka ---
+    let angkaAcak = Math.floor(Math.random() * 10) + 1;
+    function tebakAngka(){
+      let tebakan = document.getElementById("tebak").value;
+      if(tebakan == angkaAcak){
+        document.getElementById("hasilTebak").innerText = "🎉 Benar! Angkanya " + angkaAcak;
+        angkaAcak = Math.floor(Math.random() * 10) + 1;
+      } else {
+        document.getElementById("hasilTebak").innerText = "❌ Salah, coba lagi!";
+      }
+    }
+
+    // --- Batu Gunting Kertas ---
+    function bgr(pilihan){
+      let opsi = ["batu","gunting","kertas"];
+      let komputer = opsi[Math.floor(Math.random()*3)];
+      let hasil = "";
+      if(pilihan==komputer) hasil="🤝 Seri! Komputer juga pilih "+komputer;
+      else if(
+        (pilihan=="batu" && komputer=="gunting") ||
+        (pilihan=="gunting" && komputer=="kertas") ||
+        (pilihan=="kertas" && komputer=="batu")
+      ){
+        hasil="🏆 Menang! Komputer pilih "+komputer;
+      } else {
+        hasil="💀 Kalah! Komputer pilih "+komputer;
+      }
+      document.getElementById("hasilBgr").innerText = hasil;
+    }
+
+    // --- Quiz ---
+    function quiz(jawaban){
+      if(jawaban=="b") document.getElementById("hasilQuiz").innerText="✅ Benar!";
+      else document.getElementById("hasilQuiz").innerText="❌ Salah!";
+    }
+
+    // --- Kalkulator ---
+    function kalkulator(op){
+      let a = parseFloat(document.getElementById("angka1").value);
+      let b = parseFloat(document.getElementById("angka2").value);
+      if(isNaN(a) || isNaN(b)) {
+        document.getElementById("hasilKalkulator").innerText="Masukkan angka dulu!";
+        return;
+      }
+      let hasil=0;
+      if(op=='+') hasil=a+b;
+      if(op=='-') hasil=a-b;
+      if(op=='*') hasil=a*b;
+      if(op=='/') hasil=(b!==0) ? a/b : "∞ (pembagian nol)";
+      document.getElementById("hasilKalkulator").innerText="Hasil: "+hasil;
+    }
+
+    // --- Jam Digital ---
+    function updateJam(){
+      let now = new Date();
+      let jam = now.getHours().toString().padStart(2,'0');
+      let menit = now.getMinutes().toString().padStart(2,'0');
+      let detik = now.getSeconds().toString().padStart(2,'0');
+      document.getElementById("jamDigital").innerText = jam+":"+menit+":"+detik;
+    }
+    setInterval(updateJam,1000);
+
+    // --- To-Do List ---
+    function tambahTugas(){
+      let input = document.getElementById("tugasInput");
+      if(input.value.trim() === "") return;
+      let li = document.createElement("li");
+      li.innerHTML = input.value + " <button onclick='hapusTugas(this)'>Hapus</button>";
+      document.getElementById("listTugas").appendChild(li);
+      input.value="";
+    }
+    function hapusTugas(btn){
+      btn.parentElement.remove();
+    }
+
+    // --- Biodata ---
+    function tampilBiodata(){
+      let nama = document.getElementById("nama").value;
+      let kelas = document.getElementById("kelas").value;
+      let jurusan = document.getElementById("jurusan").value;
+      document.getElementById("hasilBiodata").innerText =
+        `Halo ${nama}, kelas ${kelas}, jurusan ${jurusan}.`;
+    }
+
+    // --- Ubah Warna ---
+    function ubahWarna(){
+      document.body.style.background = 
+        (document.body.style.background.includes("1e1e1e")) ?
+        "linear-gradient(135deg, #f5f5f5, #dcdcdc)" :
+        "linear-gradient(135deg, #1e1e1e, #3a3a3a)";
+      document.body.style.color = 
+        (document.body.style.color=="rgb(242, 242, 242)") ? "#333" : "#f2f2f2";
+    }
+
+    // --- Tic Tac Toe ---
+    let giliran="X";
+    function main(cell){
+      if(cell.innerText!="") return;
+      cell.innerText=giliran;
+      if(cekMenang()){ 
+        document.getElementById("infoGame").innerText="🎉 "+giliran+" Menang!";
+        return;
+      }
+      giliran=(giliran=="X")?"O":"X";
+      document.getElementById("infoGame").innerText="Giliran: "+giliran;
+    }
+    function cekMenang(){
+      let cells=document.getElementsByTagName("td");
+      let pola=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      return pola.some(p=>cells[p[0]].innerText!="" &&
+                          cells[p[0]].innerText==cells[p[1]].innerText &&
+                          cells[p[1]].innerText==cells[p[2]].innerText);
+    }
+    function resetGame(){
+      let cells=document.getElementsByTagName("td");
+      for(let c of cells) c.innerText="";
+      giliran="X";
+      document.getElementById("infoGame").innerText="Giliran: X";
+    }
+  </script>
+</body>
+</html>
